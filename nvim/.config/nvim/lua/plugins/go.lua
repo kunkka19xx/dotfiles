@@ -9,8 +9,8 @@ return {
 		require("go").setup({
 			-- go.nvim's codelens.refresh() calls vim.lsp.codelens.enable(),
 			-- which only exists on Neovim 0.12+. On 0.11.x this throws on
-			-- every save (BufWritePre). Disable until Neovim is upgraded.
-			lsp_codelens = false,
+			-- every InsertLeave/BufWritePre, so only enable it on 0.12+.
+			lsp_codelens = vim.fn.has("nvim-0.12") == 1,
 		})
 	end,
 	event = { "CmdlineEnter" },
